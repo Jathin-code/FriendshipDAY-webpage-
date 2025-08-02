@@ -5,19 +5,19 @@ const friends = [
     name: "Gauri (Madam ji) 🌹",
     hint: "anime girl",
     message: "A poetry that walks, a soft storm with a heart as red as your favorite color.",
-    color: "bg-pink-100",
+    color: "bg-pink-100 dark:bg-pink-900/20",
   },
   {
     name: "Prasad bhai 🙏",
     hint: "anime boy",
     message: "The engine of chaos, the minister of noise, and still — one of the realest, purest souls.",
-    color: "bg-blue-100",
+    color: "bg-blue-100 dark:bg-blue-900/20",
   },
   {
     name: "Jathin ✨",
     hint: "anime character",
     message: "The architect of this celebration! Your heart and humor bind us together.",
-    color: "bg-green-100",
+    color: "bg-green-100 dark:bg-green-900/20",
   },
 ];
 
