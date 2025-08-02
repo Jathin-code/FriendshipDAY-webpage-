@@ -7,7 +7,6 @@ import { CertificateSection } from "@/components/certificate-section";
 import { ContinuousAnimation } from "@/components/continuous-animation";
 import { WarrantySection } from "@/components/warranty-section";
 import { SearchSection } from "@/components/search-section";
-import { MapSection } from "@/components/map-section";
 import { BoardingPassSection } from "@/components/boarding-pass-section";
 
 export default function Home() {
@@ -18,7 +17,6 @@ export default function Home() {
         <HeroSection />
         <IntroductionsSection />
         <LettersSection />
-        <MapSection />
         <BoardingPassSection />
         <MemoriesSection />
         <CertificateSection />
