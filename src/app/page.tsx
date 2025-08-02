@@ -5,6 +5,7 @@ import { LettersSection } from "@/components/letters-section";
 import { MemoriesSection } from "@/components/memories-section";
 import { CertificateSection } from "@/components/certificate-section";
 import { ContinuousAnimation } from "@/components/continuous-animation";
+import { WarrantySection } from "@/components/warranty-section";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <LettersSection />
         <MemoriesSection />
         <CertificateSection />
+        <WarrantySection />
       </main>
       <ContinuousAnimation />
     </div>

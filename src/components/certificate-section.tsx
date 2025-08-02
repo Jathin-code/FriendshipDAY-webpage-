@@ -3,6 +3,7 @@ import { Award, CheckCircle, Download } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "./ui/button";
 import { toPng } from 'html-to-image';
+import { jsPDF } from 'jspdf';
 import { useRef } from "react";
 
 const recipients = [
@@ -18,28 +19,44 @@ export function CertificateSection() {
       return;
     }
 
-    // Temporarily change background for download to ensure it's not transparent
-    const originalBg = certificateRef.current.style.background;
-    certificateRef.current.style.background = 'linear-gradient(to bottom right, #fffbeb, #fef3c7, #fed7aa)';
+    const element = certificateRef.current;
+    const originalBg = element.style.background;
+    element.style.background = 'linear-gradient(to bottom right, #fffbeb, #fef3c7, #fed7aa)';
     
-    toPng(certificateRef.current, { 
+    toPng(element, { 
       cacheBust: true,
-      backgroundColor: '#fdf6ec', // Use a solid background color for the image
-      pixelRatio: 2, // Higher resolution
+      backgroundColor: '#fdf6ec',
+      pixelRatio: 2,
     })
       .then((dataUrl) => {
-        const link = document.createElement('a');
-        link.download = 'friendship-certificate.png';
-        link.href = dataUrl;
-        link.click();
-        // Restore original background
+        const pdf = new jsPDF('landscape', 'px', 'a4');
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        
+        const width = element.offsetWidth;
+        const height = element.offsetHeight;
+        const ratio = width / height;
+        
+        let imgWidth = pdfWidth;
+        let imgHeight = pdfWidth / ratio;
+
+        if (imgHeight > pdfHeight) {
+            imgHeight = pdfHeight;
+            imgWidth = pdfHeight * ratio;
+        }
+
+        const x = (pdfWidth - imgWidth) / 2;
+        const y = (pdfHeight - imgHeight) / 2;
+
+        pdf.addImage(dataUrl, 'PNG', x, y, imgWidth, imgHeight);
+        pdf.save('friendship-certificate.pdf');
+
         if(certificateRef.current) {
           certificateRef.current.style.background = originalBg;
         }
       })
       .catch((err) => {
         console.error('Failed to download certificate', err);
-        // Restore original background
         if(certificateRef.current) {
           certificateRef.current.style.background = originalBg;
         }
@@ -101,7 +118,7 @@ export function CertificateSection() {
           <div className="mt-8 flex justify-center">
             <Button onClick={downloadCertificate}>
               <Download className="mr-2 h-4 w-4" />
-              Download Certificate
+              Download as PDF
             </Button>
           </div>
         </div>
