@@ -7,7 +7,7 @@ import { jsPDF } from 'jspdf';
 import { useRef } from "react";
 
 const recipients = [
-  { name: "Gauri (Madam ji)", traits: ["Poetry in motion", "Heart of diamond", "Emotional powerhouse"] },
+  { name: "Gauri (Madam ji)", traits: ["Certified Soulwarrior", "Chief Emotion Officer (CEO)", "Heart of Diamond"] },
   { name: "Prasad bhai", traits: ["Ultimate Supporter", "Mood Booster-in-Chief", "Problem Solver, Roast Deliverer"] },
 ];
 
