@@ -3,9 +3,9 @@ export function HeroSection() {
     <section className="w-full h-[100vh] flex items-center justify-center galaxy-gradient">
       <div className="container px-4 md:px-6 text-center">
         <h1
-          className="animate-fade-down font-headline text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-gradient bg-gradient-to-r from-blue-300 via-primary to-blue-300"
+          className="animate-fade-down font-headline text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-blue-200 to-primary-foreground"
           style={{
-            textShadow: "0 0 15px #FFD700, 0 0 25px #FFD700, 0 0 40px #FFD700",
+            textShadow: "0 4px 15px rgba(0, 0, 0, 0.2), 0 0 5px hsl(var(--primary) / 0.5)",
           }}
         >
           HAPPY FRIENDSHIP DAY

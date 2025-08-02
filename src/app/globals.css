@@ -72,8 +72,13 @@
 }
 
 .galaxy-gradient {
-  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  background:
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(28, 57, 187, 0.4), transparent),
+    radial-gradient(ellipse 20% 40% at 20% 30%, rgba(162, 210, 255, 0.3), transparent),
+    radial-gradient(ellipse 30% 50% at 80% 70%, rgba(255, 194, 209, 0.3), transparent),
+    #0d1120;
 }
+
 
 .text-gradient {
   @apply bg-clip-text text-transparent;
@@ -169,4 +174,3 @@
     box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #FFD700, 0 0 40px #FFD700;
   }
 }
-
