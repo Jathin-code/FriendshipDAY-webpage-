@@ -8,6 +8,8 @@ import { useEffect, useState } from "react";
 const navLinks = [
   { href: "#friends", label: "Friends" },
   { href: "#letters", label: "Letters" },
+  { href: "#map", label: "Map" },
+  { href: "#boarding-pass", label: "Boarding Pass" },
   { href: "#memories", label: "Memories" },
   { href: "#certificate", label: "Certificate" },
   { href: "#warranty", label: "Warranty" },
@@ -33,7 +35,7 @@ export function Header() {
         <MountainIcon className="h-6 w-6 text-primary" />
         <span className="sr-only">Friendship Galaxy</span>
       </Link>
-      <nav className="ml-auto flex gap-4 sm:gap-6 items-center">
+      <nav className="ml-auto hidden md:flex gap-4 sm:gap-6 items-center">
         {navLinks.map((link) => (
           <Link
             key={link.href}
@@ -48,6 +50,11 @@ export function Header() {
             <Moon className="h-5 w-5" />
         </Button>
       </nav>
+      <div className="ml-auto md:hidden">
+          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
+            <Moon className="h-5 w-5" />
+        </Button>
+      </div>
     </header>
   );
 }
