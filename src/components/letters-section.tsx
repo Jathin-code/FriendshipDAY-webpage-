@@ -1,5 +1,9 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { TypingAnimation } from "./typing-animation";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 
 const letters = [
   {
@@ -21,32 +25,30 @@ const letters = [
 
 export function LettersSection() {
   return (
-    <section id="letters" className="w-full bg-secondary">
+    <section id="letters" className="w-full bg-secondary/50">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
           <h2 className="text-3xl font-bold font-headline tracking-tighter sm:text-5xl">
             Open Letters
           </h2>
           <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-            Words that travel across miles.
+            Words that travel across miles. Click to read.
           </p>
         </div>
-        <Tabs defaultValue="gauri" className="w-full max-w-3xl mx-auto">
-          <TabsList className="grid w-full grid-cols-3">
-            {letters.map((letter) => (
-              <TabsTrigger key={letter.value} value={letter.value}>
-                {letter.name}
-              </TabsTrigger>
-            ))}
-          </TabsList>
+        <Accordion type="single" collapsible className="w-full max-w-3xl mx-auto">
           {letters.map((letter) => (
-            <TabsContent key={letter.value} value={letter.value}>
-              <div className="w-full p-6 bg-background rounded-lg mt-4 min-h-[200px] flex items-center justify-center">
-                <TypingAnimation text={letter.message} />
-              </div>
-            </TabsContent>
+            <AccordionItem key={letter.value} value={letter.value}>
+              <AccordionTrigger className="text-xl font-headline bg-background/50 px-6 rounded-t-lg">
+                {letter.name}
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="p-6 bg-background rounded-b-lg mt-0 text-lg md:text-xl text-center font-medium font-body leading-relaxed">
+                  {letter.message}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
           ))}
-        </Tabs>
+        </Accordion>
       </div>
     </section>
   );
