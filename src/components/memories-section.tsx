@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/carousel';
 import { Card, CardContent } from '@/components/ui/card';
 import { Heart } from 'lucide-react';
+import { Slider } from './ui/slider';
 
 const memories = [
   'This friendship? Built on late-night talks, accidental insults, and forever vibes.',
@@ -22,10 +23,32 @@ const memories = [
   'Being there for each other through thick and thin.',
 ];
 
+interface FloatingHeart {
+  id: number;
+  style: React.CSSProperties;
+}
+
 export function MemoriesSection() {
   const [api, setApi] = React.useState<CarouselApi>();
   const [current, setCurrent] = React.useState(0);
   const [count, setCount] = React.useState(0);
+  const [progress, setProgress] = React.useState(0);
+  const [hearts, setHearts] = React.useState<FloatingHeart[]>([]);
+
+  React.useEffect(() => {
+    const newHearts = Array.from({ length: 10 }, (_, i) => ({
+      id: i,
+      style: {
+        left: `${Math.random() * 100}%`,
+        top: `${Math.random() * 100}%`,
+        animationDuration: `${Math.random() * 5 + 5}s`,
+        animationDelay: `${Math.random() * 5}s`,
+        width: `${Math.random() * 20 + 20}px`,
+        height: `${Math.random() * 20 + 20}px`,
+      },
+    }));
+    setHearts(newHearts);
+  }, []);
 
   React.useEffect(() => {
     if (!api) {
@@ -33,29 +56,43 @@ export function MemoriesSection() {
     }
 
     setCount(api.scrollSnapList().length);
-    setCurrent(api.selectedScrollSnap() + 1);
+    setCurrent(api.selectedScrollSnap());
 
-    api.on('select', () => {
-      setCurrent(api.selectedScrollSnap() + 1);
-    });
+    const onSelect = () => {
+      setCurrent(api.selectedScrollSnap());
+    };
+    
+    const onScroll = () => {
+      setProgress(api.scrollProgress() * 100);
+    }
+
+    api.on('select', onSelect);
+    api.on('scroll', onScroll);
+
+    return () => {
+      api.off('select', onSelect);
+      api.off('scroll', onScroll);
+    };
   }, [api]);
+
+  const handleSliderChange = (value: number[]) => {
+    if (api) {
+      const scrollPercentage = value[0] / 100;
+      const slideToGo = Math.round(scrollPercentage * (count - 1));
+      api.scrollTo(slideToGo);
+    }
+  };
+
 
   return (
     <section id="memories" className="w-full bg-secondary">
       <div className="container px-4 md:px-6 relative">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {[...Array(10)].map((_, i) => (
+          {hearts.map((heart) => (
             <Heart
-              key={i}
+              key={heart.id}
               className="absolute text-pink-300/50 animate-float"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDuration: `${Math.random() * 5 + 5}s`,
-                animationDelay: `${Math.random() * 5}s`,
-                width: `${Math.random() * 20 + 20}px`,
-                height: `${Math.random() * 20 + 20}px`,
-              }}
+              style={heart.style}
             />
           ))}
         </div>
@@ -95,8 +132,15 @@ export function MemoriesSection() {
             <CarouselPrevious />
             <CarouselNext />
           </Carousel>
-          <div className="py-2 text-center text-sm text-muted-foreground">
-            Slide {current} of {count}
+           <div className="py-4">
+            <Slider
+              value={[progress]}
+              onValueChange={handleSliderChange}
+              className="w-full"
+            />
+          </div>
+          <div className="text-center text-sm text-muted-foreground">
+            Slide {current + 1} of {count}
           </div>
         </div>
       </div>
