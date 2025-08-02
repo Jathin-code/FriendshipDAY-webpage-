@@ -34,8 +34,14 @@ export function IntroductionsSection() {
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-          {friends.map((friend) => (
-            <FlipCard key={friend.name} {...friend} />
+          {friends.map((friend, index) => (
+            <div
+              key={friend.name}
+              className="animate-fade-down"
+              style={{ animationDelay: `${index * 0.2}s` }}
+            >
+              <FlipCard {...friend} />
+            </div>
           ))}
         </div>
       </div>
