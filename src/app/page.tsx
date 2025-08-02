@@ -8,6 +8,8 @@ import { ContinuousAnimation } from "@/components/continuous-animation";
 import { WarrantySection } from "@/components/warranty-section";
 import { SearchSection } from "@/components/search-section";
 import { BoardingPassSection } from "@/components/boarding-pass-section";
+import { NutritionFactsSection } from "@/components/nutrition-facts-section";
+import { Footer } from "@/components/footer";
 
 export default function Home() {
   return (
@@ -19,10 +21,12 @@ export default function Home() {
         <LettersSection />
         <BoardingPassSection />
         <MemoriesSection />
+        <NutritionFactsSection />
         <CertificateSection />
         <WarrantySection />
         <SearchSection />
       </main>
+      <Footer />
       <ContinuousAnimation />
     </div>
   );

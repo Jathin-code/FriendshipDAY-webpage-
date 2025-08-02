@@ -10,6 +10,7 @@ const navLinks = [
   { href: "#letters", label: "Letters" },
   { href: "#boarding-pass", label: "Boarding Pass" },
   { href: "#memories", label: "Memories" },
+  { href: "#nutrition", label: "Facts" },
   { href: "#certificate", label: "Certificate" },
   { href: "#warranty", label: "Warranty" },
   { href: "#search", label: "Search" },
