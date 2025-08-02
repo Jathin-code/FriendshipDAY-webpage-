@@ -1,5 +1,9 @@
-import { Award, CheckCircle } from "lucide-react";
+'use client';
+import { Award, CheckCircle, Download } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "./ui/button";
+import { toPng } from 'html-to-image';
+import { useRef } from "react";
 
 const recipients = [
   { name: "Gauri (Madam ji)", traits: ["Poetry in motion", "Heart of gold", "Emotional powerhouse"] },
@@ -7,6 +11,41 @@ const recipients = [
 ];
 
 export function CertificateSection() {
+  const certificateRef = useRef<HTMLDivElement>(null);
+
+  const downloadCertificate = () => {
+    if (certificateRef.current === null) {
+      return;
+    }
+
+    // Temporarily change background for download to ensure it's not transparent
+    const originalBg = certificateRef.current.style.background;
+    certificateRef.current.style.background = 'linear-gradient(to bottom right, #fffbeb, #fef3c7, #fed7aa)';
+    
+    toPng(certificateRef.current, { 
+      cacheBust: true,
+      backgroundColor: '#fdf6ec', // Use a solid background color for the image
+      pixelRatio: 2, // Higher resolution
+    })
+      .then((dataUrl) => {
+        const link = document.createElement('a');
+        link.download = 'friendship-certificate.png';
+        link.href = dataUrl;
+        link.click();
+        // Restore original background
+        if(certificateRef.current) {
+          certificateRef.current.style.background = originalBg;
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to download certificate', err);
+        // Restore original background
+        if(certificateRef.current) {
+          certificateRef.current.style.background = originalBg;
+        }
+      });
+  };
+
   return (
     <section id="certificate" className="w-full py-16 md:py-24 lg:py-32 bg-background">
       <div className="container px-4 md:px-6">
@@ -19,43 +58,53 @@ export function CertificateSection() {
           </p>
         </div>
 
-        <Card className="max-w-4xl mx-auto bg-gradient-to-br from-yellow-50 via-amber-50 to-orange-100 border-2 border-amber-400 shadow-2xl shadow-amber-500/20 rounded-2xl">
-          <CardHeader className="text-center space-y-4">
-            <div className="flex justify-center">
-              <Award className="w-20 h-20 text-amber-500" strokeWidth={1.5} />
-            </div>
-            <CardTitle className="font-headline text-4xl text-amber-800">
-              Certificate of Friendship
-            </CardTitle>
-            <p className="text-lg text-amber-700">This certificate is proudly awarded to</p>
-          </CardHeader>
-          <CardContent className="px-6 md:px-12 pb-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-              {recipients.map((recipient) => (
-                <div key={recipient.name} className="text-center p-4 bg-white/50 rounded-lg border border-amber-200">
-                  <h3 className="text-2xl font-headline font-bold text-primary mb-2">{recipient.name}</h3>
-                  <ul className="space-y-1">
-                    {recipient.traits.map(trait => (
-                      <li key={trait} className="flex items-center justify-center gap-2 text-foreground/80">
-                        <CheckCircle className="w-4 h-4 text-emerald-green"/>
-                        <span>{trait}</span>
-                      </li>
-                    ))}
-                  </ul>
+        <div className="max-w-4xl mx-auto">
+          <div ref={certificateRef}>
+            <Card className="bg-gradient-to-br from-yellow-50 via-amber-50 to-orange-100 border-2 border-amber-400 shadow-2xl shadow-amber-500/20 rounded-2xl">
+              <CardHeader className="text-center space-y-4">
+                <div className="flex justify-center">
+                  <Award className="w-20 h-20 text-amber-500" strokeWidth={1.5} />
                 </div>
-              ))}
-            </div>
+                <CardTitle className="font-headline text-4xl text-amber-800">
+                  Certificate of Friendship
+                </CardTitle>
+                <p className="text-lg text-amber-700">This certificate is proudly awarded to</p>
+              </CardHeader>
+              <CardContent className="px-6 md:px-12 pb-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                  {recipients.map((recipient) => (
+                    <div key={recipient.name} className="text-center p-4 bg-white/50 rounded-lg border border-amber-200">
+                      <h3 className="text-2xl font-headline font-bold text-primary mb-2">{recipient.name}</h3>
+                      <ul className="space-y-1">
+                        {recipient.traits.map(trait => (
+                          <li key={trait} className="flex items-center justify-center gap-2 text-charcoal/80">
+                            <CheckCircle className="w-4 h-4 text-emerald-green"/>
+                            <span>{trait}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
 
-            <div className="border-t-2 border-dashed border-amber-400 my-8"></div>
+                <div className="border-t-2 border-dashed border-amber-400 my-8"></div>
 
-            <div className="text-center">
-              <p className="text-lg font-semibold text-charcoal mb-2">Signed and Sealed,</p>
-              <p className="font-headline text-2xl text-primary tracking-wider">
-                Approved by: Jathin ji, The CEO of Best Friendship
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+                <div className="text-center">
+                  <p className="text-lg font-semibold text-charcoal mb-2">Signed and Sealed,</p>
+                  <p className="font-headline text-2xl text-primary tracking-wider">
+                    Approved by: Jathin ji, The CEO of Best Friendship
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Button onClick={downloadCertificate}>
+              <Download className="mr-2 h-4 w-4" />
+              Download Certificate
+            </Button>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -8,7 +8,7 @@ import { ContinuousAnimation } from "@/components/continuous-animation";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-[100dvh] relative overflow-hidden">
+    <div className="flex flex-col min-h-[100dvh] relative overflow-hidden bg-background text-foreground">
       <Header />
       <main className="flex-1">
         <HeroSection />
