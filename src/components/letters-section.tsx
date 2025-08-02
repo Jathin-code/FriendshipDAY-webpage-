@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/accordion';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Lock, Unlock } from 'lucide-react';
+import { Lock, Eye, EyeOff } from 'lucide-react';
 
 const letters = [
   {
@@ -37,6 +37,7 @@ export function LettersSection() {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const [error, setError] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleUnlock = () => {
     if (inputValue.toLowerCase().trim() === CORRECT_PASSWORD) {
@@ -45,6 +46,10 @@ export function LettersSection() {
     } else {
       setError('Incorrect passcode. Please try again!');
     }
+  };
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
   };
 
   return (
@@ -88,14 +93,25 @@ export function LettersSection() {
               </p>
             </div>
             <div className="flex items-center space-x-2">
-              <Input
-                type="password"
-                placeholder="Enter passcode..."
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleUnlock()}
-                className="flex-1"
-              />
+              <div className="relative flex-1">
+                <Input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter passcode..."
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && handleUnlock()}
+                  className="pr-10"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute inset-y-0 right-0 h-full px-3"
+                  onClick={togglePasswordVisibility}
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </Button>
+              </div>
               <Button onClick={handleUnlock} size="icon">
                 <Lock className="h-4 w-4" />
               </Button>
