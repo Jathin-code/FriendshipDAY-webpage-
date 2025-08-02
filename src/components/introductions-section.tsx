@@ -3,7 +3,7 @@ import { FlipCard } from "@/components/flip-card";
 const friends = [
   {
     name: "Gauri (Madam ji) 🌹",
-    image: "/friends.jpg",
+    image: "/gauri.jpg",
     hint: "woman friend",
     message: "A poetry that walks, a soft storm with a heart as red as your favorite color. You laugh like you’ve never been hurt, and love like you’ve never been let down.",
   },
