@@ -11,6 +11,7 @@ const navLinks = [
   { href: "#memories", label: "Memories" },
   { href: "#certificate", label: "Certificate" },
   { href: "#warranty", label: "Warranty" },
+  { href: "#search", label: "Search" },
 ];
 
 export function Header() {

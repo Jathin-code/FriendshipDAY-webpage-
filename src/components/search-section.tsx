@@ -2,63 +2,53 @@ import { Search } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const GoogleIcon = () => (
-    <svg className="w-8 h-8 mr-4" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12.0001 10.8824V14.6588H18.0235C17.6588 16.5176 16.1294 17.9412 14.1529 17.9412C11.6941 17.9412 9.69412 15.9412 9.69412 13.4824C9.69412 11.0235 11.6941 9.02353 14.1529 9.02353C15.2471 9.02353 16.2118 9.42353 16.9647 10.1176L19.4824 7.58824C18.1059 6.32941 16.2706 5.50588 14.1529 5.50588C10.2706 5.50588 7 8.64706 7 12.5176C7 16.3882 10.2706 19.5294 14.1529 19.5294C18.2 19.5294 21.0706 16.7176 21.0706 12.7059C21.0706 12.1294 21.0118 11.5529 20.9059 10.9882H12.0001V10.8824Z" fill="#4285F4"/>
-      <path d="M21.0706 12.7059C21.0706 12.1294 21.0118 11.5529 20.9059 10.9882H12V14.6588H18.0235C17.6588 16.5176 16.1294 17.9412 14.1529 17.9412C11.6941 17.9412 9.69412 15.9412 9.69412 13.4824C9.69412 11.0235 11.6941 9.02353 14.1529 9.02353C15.2471 9.02353 16.2118 9.42353 16.9647 10.1176L19.4824 7.58824C18.1059 6.32941 16.2706 5.50588 14.1529 5.50588C10.2706 5.50588 7 8.64706 7 12.5176C7 16.3882 10.2706 19.5294 14.1529 19.5294C18.2 19.5294 21.0706 16.7176 21.0706 12.7059Z" fill="url(#paint0_linear_103_2)"/>
-      <defs>
-        <linearGradient id="paint0_linear_103_2" x1="7" y1="12.5176" x2="21.0706" y2="12.5176" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#EA4335"/>
-          <stop offset="0.5" stopColor="#FBBC05"/>
-          <stop offset="1" stopColor="#34A853"/>
-        </linearGradient>
-      </defs>
+    <svg className="w-6 h-6 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+      <path fill="#4285F4" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4C12.955 4 4 12.955 4 24s8.955 20 20 20s20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+      <path fill="#34A853" d="M43.611 20.083H24v8h11.303c-1.649 4.657-6.08 8-11.303 8V44c5.268 0 10.046-1.953 13.591-5.639l-5.657-5.657C30.652 35.846 27.559 36 24 36c-2.333 0-4.51-.571-6.429-1.571L12 30.143V24h12v-4h18.389C43.862 17.35 44 14.659 44 12c0-3.144-.539-6.138-1.5-8.879l-5.438 5.438C38.203 12.213 39 15.935 39 20c0 .028-.001.056-.002.083H24z" transform="translate(0 0)"/>
+      <path fill="#FBBC05" d="M12 24c0-3.359 1.22-6.438 3.244-8.879l-5.438-5.438C6.539 12.862 4 18.144 4 24s2.539 11.138 6.806 14.317l5.438-5.438C13.22 30.438 12 27.359 12 24z"/>
+      <path fill="#EA4335" d="M24 36c-3.559 0-6.652-1.846-8.409-4.571L10 37.143C13.49 41.429 18.522 44 24 44c5.166 0 9.86-1.904 13.389-5.083l-5.657-5.657C29.842 34.846 27.059 36 24 36z"/>
     </svg>
-  );
+);
 
 export function SearchSection() {
   return (
-    <section id="search" className="w-full py-16 md:py-24 lg:py-32 bg-background">
+    <section id="search" className="w-full py-16 md:py-24 lg:py-32 bg-secondary/10">
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto">
-          <div className="flex items-center w-full p-2 border-2 rounded-full shadow-md mb-8">
-            <Search className="mx-3 text-muted-foreground" />
-            <p className="flex-1 text-muted-foreground">
-              What is the definition of real friendship?
-            </p>
-            <div className="h-6 w-px bg-border mx-3"></div>
-            <svg
-              className="w-6 h-6 text-blue-500"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2Zm0 18a8 8 0 1 1 8-8 8.009 8.009 0 0 1-8 8Z" />
-              <path d="M12 6a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V7a1 1 0 0 0-1-1Z" />
-              <path d="M12 15h.01" />
-            </svg>
-          </div>
-          <Card className="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 border-primary/20 shadow-xl">
-            <CardContent className="p-6">
-              <div className="flex items-start">
-                  <GoogleIcon />
-                  <div>
-                      <p className="text-sm text-green-700">
-                      https://www.google.com/search?q=real+friendship
-                      </p>
-                      <h2 className="text-2xl font-headline text-primary my-2">
-                      Real Friendship
-                      </h2>
-                  </div>
-              </div>
+        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+            <h2 className="text-3xl font-bold font-headline tracking-tighter sm:text-5xl">Friendship Easter Egg</h2>
+            <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">Some things are too special for a normal search.</p>
+        </div>
 
-              <div className="border rounded-lg p-4 bg-background/50 mt-4">
-                <p className="font-bold text-charcoal">
-                  Showing results for Gauri + Prasad + Jathin
-                </p>
-                <p className="text-lg text-muted-foreground mt-2">
-                  The rarest vibe on the Internet 🌐✨
-                </p>
-              </div>
+        <div className="max-w-3xl mx-auto">
+          <Card className="shadow-lg border-2 border-transparent hover:border-primary/20 transition-all">
+            <CardContent className="p-4 sm:p-6">
+                <div className="flex items-center w-full p-2 border rounded-full shadow-md mb-6 bg-background">
+                    <Search className="mx-3 text-muted-foreground" />
+                    <p className="flex-1 text-foreground/80">
+                    What is the definition of real friendship?
+                    </p>
+                </div>
+
+                <div className="flex items-start">
+                    <GoogleIcon />
+                    <div>
+                        <p className="text-sm text-green-700 dark:text-green-400">
+                        https://www.google.com/search?q=real+friendship
+                        </p>
+                        <h2 className="text-xl sm:text-2xl font-headline text-primary my-1">
+                        Real Friendship
+                        </h2>
+                    </div>
+                </div>
+
+                <div className="border rounded-lg p-4 bg-background/50 mt-4 ml-8">
+                    <p className="font-bold text-foreground">
+                    Showing results for <span className="text-primary">Gauri + Prasad + Jathin</span>
+                    </p>
+                    <p className="text-lg text-muted-foreground mt-1">
+                    The rarest vibe on the Internet 🌐✨
+                    </p>
+                </div>
             </CardContent>
           </Card>
         </div>
