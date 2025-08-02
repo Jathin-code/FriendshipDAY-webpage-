@@ -7,7 +7,6 @@ import { CertificateSection } from "@/components/certificate-section";
 import { ContinuousAnimation } from "@/components/continuous-animation";
 import { WarrantySection } from "@/components/warranty-section";
 import { SearchSection } from "@/components/search-section";
-import { MoodMeterSection } from "@/components/mood-meter-section";
 
 export default function Home() {
   return (
@@ -21,7 +20,6 @@ export default function Home() {
         <CertificateSection />
         <WarrantySection />
         <SearchSection />
-        <MoodMeterSection />
       </main>
       <ContinuousAnimation />
     </div>
