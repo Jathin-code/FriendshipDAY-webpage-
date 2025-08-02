@@ -1,0 +1,70 @@
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Card, CardContent } from "@/components/ui/card";
+import { Heart } from "lucide-react";
+
+const memories = [
+  "Late-night study sessions fueled by coffee and dreams.",
+  "That unforgettable road trip with the perfect playlist.",
+  "Laughing so hard we couldn't breathe.",
+  "Being there for each other through thick and thin.",
+  "Celebrating small wins and big milestones together.",
+  "The inside jokes that no one else will ever understand.",
+];
+
+export function MemoriesSection() {
+  return (
+    <section id="memories" className="w-full bg-secondary">
+      <div className="container px-4 md:px-6 relative">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          {[...Array(10)].map((_, i) => (
+             <Heart key={i} className="absolute text-pink-300/50 animate-float" style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDuration: `${Math.random() * 5 + 5}s`,
+                animationDelay: `${Math.random() * 5}s`,
+                width: `${Math.random() * 20 + 20}px`,
+                height: `${Math.random() * 20 + 20}px`,
+             }}/>
+          ))}
+        </div>
+        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+          <h2 className="text-3xl font-bold font-headline tracking-tighter sm:text-5xl">
+            Moments That Define Us
+          </h2>
+          <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+            A carousel of cherished memories.
+          </p>
+        </div>
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+          }}
+          className="w-full max-w-4xl mx-auto"
+        >
+          <CarouselContent>
+            {memories.map((memory, index) => (
+              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                <div className="p-1">
+                  <Card className="h-48">
+                    <CardContent className="flex items-center justify-center p-6 text-center h-full">
+                      <span className="text-lg font-medium">{memory}</span>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </div>
+    </section>
+  );
+}
