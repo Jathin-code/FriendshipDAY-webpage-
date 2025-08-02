@@ -2,7 +2,6 @@ import { Header } from "@/components/header";
 import { HeroSection } from "@/components/hero-section";
 import { IntroductionsSection } from "@/components/introductions-section";
 import { LettersSection } from "@/components/letters-section";
-import { FlightPathSection } from "@/components/flight-path-section";
 import { MemoriesSection } from "@/components/memories-section";
 import { FloatingHeart } from "@/components/floating-heart";
 
@@ -14,7 +13,6 @@ export default function Home() {
         <HeroSection />
         <IntroductionsSection />
         <LettersSection />
-        <FlightPathSection />
         <MemoriesSection />
       </main>
       <FloatingHeart />

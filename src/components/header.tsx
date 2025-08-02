@@ -6,7 +6,6 @@ import { MountainIcon } from "lucide-react";
 const navLinks = [
   { href: "#friends", label: "Friends" },
   { href: "#letters", label: "Letters" },
-  { href: "#journey", label: "Journey" },
   { href: "#memories", label: "Memories" },
 ];
 
