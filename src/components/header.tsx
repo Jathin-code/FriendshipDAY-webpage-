@@ -7,6 +7,7 @@ const navLinks = [
   { href: "#friends", label: "Friends" },
   { href: "#letters", label: "Letters" },
   { href: "#memories", label: "Memories" },
+  { href: "#certificate", label: "Certificate" },
 ];
 
 export function Header() {

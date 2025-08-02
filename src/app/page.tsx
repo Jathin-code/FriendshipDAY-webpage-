@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/hero-section";
 import { IntroductionsSection } from "@/components/introductions-section";
 import { LettersSection } from "@/components/letters-section";
 import { MemoriesSection } from "@/components/memories-section";
+import { CertificateSection } from "@/components/certificate-section";
 import { ContinuousAnimation } from "@/components/continuous-animation";
 
 export default function Home() {
@@ -14,6 +15,7 @@ export default function Home() {
         <IntroductionsSection />
         <LettersSection />
         <MemoriesSection />
+        <CertificateSection />
       </main>
       <ContinuousAnimation />
     </div>
