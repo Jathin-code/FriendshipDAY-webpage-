@@ -1,3 +1,4 @@
+
 import { Utensils } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -7,11 +8,10 @@ const nutritionData = [
     name: 'Gauri (Madam ji)',
     servingSize: '1 Unstoppable Personality',
     facts: [
-      { label: 'Kindness', value: '99%' },
-      { label: 'Drama', value: '150%*', comment: '*Daily Value High!' },
-      { label: 'Support', value: '200%' },
-      { label: 'Rants', value: 'Daily Dose' },
       { label: 'Love', value: 'Priceless' },
+      { label: 'Kindness', value: '99%' },
+      { label: 'Emotional Support', value: 'Overflowing' },
+      { label: 'Drama', value: 'Lightly Toasted' },
     ],
     disclaimer: 'May cause sudden bursts of laughter and emotional conversations.',
     borderColor: 'border-pink-300',
@@ -21,13 +21,13 @@ const nutritionData = [
     name: 'Prasad bhai',
     servingSize: '1 Loyal Supporter',
     facts: [
-      { label: 'Roasting', value: '100%' },
+      { label: 'Supportive', value: 'UNLIMITED' },
       { label: 'Loyalty', value: '500%*', comment: '*Unbeatable Value' },
-      { label: 'Chill', value: '75%' },
-      { label: 'Backup', value: 'On-demand' },
+      { label: 'Chill', value: '100%' },
       { label: 'Care', value: 'Hidden but High' },
+      { label: 'Heart', value: 'Hidden, but Huge 💙' },
     ],
-    disclaimer: 'Warning: May suddenly increase volume levels during excitement.',
+    disclaimer: 'Warning: When triggered, anger mode activates 🚨. Handle with care. If no chill is found, retreat immediately — self-cooling system will auto-activate. 😅',
     borderColor: 'border-blue-300',
     bgColor: 'bg-blue-50',
   },
