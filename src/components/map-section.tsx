@@ -10,19 +10,19 @@ const locations = [
     name: "Gauri",
     city: "Mumbai",
     position: "top-1/4 left-1/4",
-    quote: "True friendship is never serene. - Marquise de Sevigne",
+    quote: "Gauri(Madam ji), you’re red roses and rogue waves. Period. 🌹🌊",
   },
   {
     name: "Prasad",
     city: "Warangal",
     position: "bottom-1/3 right-1/4",
-    quote: "Friendship is the only cement that will ever hold the world together. - Woodrow Wilson",
+    quote: "Prasad bhai, tera chillana bhi dosti ka tarika hai — we get it. 😂",
   },
   {
     name: "Jathin",
     city: "Gajwel",
     position: "bottom-1/2 right-1/2",
-    quote: "The only way to have a friend is to be one. - Ralph Waldo Emerson",
+    quote: "One fights, one cries, one yells… and I? I just vibe in the middle like a confused emoji 😅",
   },
 ];
 

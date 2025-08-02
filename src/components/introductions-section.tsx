@@ -2,19 +2,19 @@ import { FlipCard } from "@/components/flip-card";
 
 const friends = [
   {
-    name: "Gauri",
+    name: "Gauri (Madam ji) 🌹",
     image: "https://placehold.co/400x400/a2d2ff/2c2c2c",
     hint: "woman portrait",
-    message: "To the friend whose laughter is a melody and whose strength is an inspiration. Here's to more adventures!",
+    message: "A poetry that walks, a soft storm with a heart as red as your favorite color. You laugh like you’ve never been hurt, and love like you’ve never been let down.",
   },
   {
-    name: "Prasad",
+    name: "Prasad bhai 🙏",
     image: "https://placehold.co/400x400/50c878/2c2c2c",
     hint: "man smiling",
-    message: "The pillar of our trio, always there with wisdom and a calm smile. Your friendship is a true treasure.",
+    message: "The engine of chaos, the minister of noise, and still — one of the realest, purest souls. Loyal to the core, mad funny, and always showing up.",
   },
   {
-    name: "Jathin",
+    name: "Jathin ✨",
     image: "https://placehold.co/400x400/ffc2d1/2c2c2c",
     hint: "man glasses",
     message: "The architect of this celebration! Your heart and humor bind us together across any distance.",

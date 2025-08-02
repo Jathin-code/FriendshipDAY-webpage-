@@ -9,12 +9,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Heart } from "lucide-react";
 
 const memories = [
-  "Late-night study sessions fueled by coffee and dreams.",
-  "That unforgettable road trip with the perfect playlist.",
-  "Laughing so hard we couldn't breathe.",
-  "Being there for each other through thick and thin.",
+  "This friendship? Built on late-night talks, accidental insults, and forever vibes.",
+  "Dosti ho toh aisi — jahan thappad se pehle chai pilayi jaati ho. ☕",
+  "Y’all are not just friends, you’re limited-edition humans I’d choose again and again.",
   "Celebrating small wins and big milestones together.",
   "The inside jokes that no one else will ever understand.",
+  "Being there for each other through thick and thin.",
 ];
 
 export function MemoriesSection() {
